@@ -1,0 +1,381 @@
+<!-- ================================================= -->
+<!-- SMART PET MONITORING SYSTEM – FINAL PROFESSIONAL VERSION -->
+<!-- Optimized for Project Content + Smart Neck Belt Images -->
+<!-- Save as: index.html -->
+<!-- ================================================= -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Pet Monitoring System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+
+body{background:#020617;color:white;overflow-x:hidden}
+
+/* NAVBAR */
+nav{
+ position:fixed;width:100%;top:0;display:flex;justify-content:space-between;align-items:center;
+ padding:18px 60px;background:rgba(2,6,23,0.75);backdrop-filter:blur(12px);z-index:1000;
+}
+nav h1{color:#38bdf8}
+nav a{color:white;text-decoration:none;margin-left:25px;transition:.3s}
+nav a:hover{color:#22c55e}
+
+/* HERO */
+.hero{
+ height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;
+ background:linear-gradient(rgba(2,6,23,.8),rgba(2,6,23,.8)),
+ url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+}
+.hero-content{max-width:900px;animation:fadeUp 1.2s ease}
+.hero h2{
+ font-size:3rem;background:linear-gradient(90deg,#38bdf8,#22c55e);
+ -webkit-background-clip:text;color:transparent;margin-bottom:20px
+}
+.btn{
+ display:inline-block;margin-top:30px;padding:14px 30px;border-radius:30px;
+ background:linear-gradient(90deg,#38bdf8,#22c55e);text-decoration:none;color:white;transition:.4s
+}
+.btn:hover{transform:scale(1.08)}
+
+section{padding:110px 70px}
+.section-title{
+ text-align:center;font-size:2.4rem;margin-bottom:60px;
+ background:linear-gradient(90deg,#38bdf8,#22c55e);
+ -webkit-background-clip:text;color:transparent
+}
+
+/* INTRODUCTION */
+.intro-container{
+ display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;max-width:1200px;margin:auto
+}
+.intro-text{line-height:1.9;text-align:justify;opacity:.9}
+
+.neckbelt-images{
+ display:grid;grid-template-columns:1fr 1fr;gap:15px
+}
+.neckbelt-images img{
+ width:100%;
+ aspect-ratio:4/3; /* keeps images uniform */
+ object-fit:cover;
+ display:block;
+ border-radius:18px;
+ box-shadow:0 10px 30px rgba(56,189,248,.25);
+ transition:transform .4s ease, box-shadow .4s ease;
+}
+.neckbelt-images img:hover{
+ transform:scale(1.05);
+ box-shadow:0 18px 45px rgba(56,189,248,.35);
+}
+.neckbelt-images img:hover{transform:scale(1.05)}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:35px}
+.card{
+ background:rgba(255,255,255,0.05);border-radius:20px;padding:25px;transition:.5s;
+ backdrop-filter:blur(14px);transform:translateY(40px);opacity:0
+}
+.card img{width:100%;height:180px;object-fit:cover;border-radius:12px;margin-bottom:15px}
+.card:hover{transform:translateY(-12px) scale(1.02);box-shadow:0 15px 40px rgba(56,189,248,.3)}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.about img{width:100%;border-radius:20px;animation:float 6s ease-in-out infinite}
+.about-text{line-height:1.9;opacity:.9}
+
+/* STATS */
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:30px;text-align:center}
+.stat{background:rgba(255,255,255,0.05);padding:30px;border-radius:20px;width:220px}
+.stat h3{font-size:2.3rem;color:#38bdf8}
+
+footer{text-align:center;padding:40px;opacity:.6}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.show{opacity:1!important;transform:translateY(0)!important}
+
+@media(max-width:900px){
+ .intro-container{grid-template-columns:1fr}
+ .about{grid-template-columns:1fr}
+ nav{padding:18px 25px}
+ section{padding:90px 25px}
+ .hero h2{font-size:2.2rem}
+}
+
+/* WHY SMART MONITORING – ENHANCED */
+.why-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  align-items:center;
+}
+
+/* WHY SMART MONITORING – FIXED ALIGNMENT */
+.why-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:50px;
+  align-items:start;   /* ⭐ TOP ALIGNMENT FIX */
+}
+
+/* IMAGE CONTAINER */
+.why-image{
+  position:relative;
+  overflow:hidden;
+  border-radius:20px;
+  aspect-ratio:9/16;   /* portrait ratio */
+  width:100%;
+  max-width:420px;     /* prevents oversized image */
+}
+
+/* IMAGE */
+.why-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  border-radius:20px;
+  animation:float 6s ease-in-out infinite;
+}
+
+/* TEXT SIDE */
+.why-content{
+  opacity:0;
+  transform:translateX(60px);
+  transition:1s ease;
+  padding-top:5px; /* tiny visual alignment polish */
+}
+
+.why-content.show{
+  opacity:1;
+  transform:translateX(0);
+}
+
+@media(max-width:900px){
+  .why-grid{
+    grid-template-columns:1fr;
+  }
+
+  .why-image{
+    margin:auto;
+  }
+}
+.why-content{
+  opacity:0;
+  transform:translateX(60px);
+  transition:1s ease;
+}
+
+.why-content.show{
+  opacity:1;
+  transform:translateX(0);
+}
+
+.why-points{
+  margin-top:25px;
+  display:grid;
+  gap:18px;
+}
+
+.why-point{
+  background:rgba(255,255,255,0.05);
+  padding:18px 20px;
+  border-radius:14px;
+  transition:.4s;
+  transform:translateY(30px);
+  opacity:0;
+}
+
+.why-point.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.why-point:hover{
+  transform:translateY(-6px) scale(1.02);
+  box-shadow:0 12px 30px rgba(34,197,94,.25);
+}
+
+@media(max-width:900px){
+  .why-grid{grid-template-columns:1fr}
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>SmartPet Monitor</h1>
+<div>
+<a href="#home">Home</a>
+<a href="#introduction">Introduction</a>
+<a href="#features">Features</a>
+<a href="#about">About</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="hero-content">
+<h2>Smart Neck Belt Monitoring System</h2>
+<p>An IoT‑enabled wearable designed to monitor pet health, activity, and safety in real time — ensuring smarter care and stronger connection between pets and owners.</p>
+<a href="#introduction" class="btn">Learn More</a>
+</div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="introduction">
+<h2 class="section-title">Project Introduction</h2>
+<div class="intro-container">
+
+<div class="intro-text">
+<p>
+In recent years, pets have become an integral part of many families, and their health and well-being are a major concern for pet owners. With the increasing demands of modern lifestyles, many owners spend long hours away from home due to work, travel, or other commitments. During such times, continuous monitoring of a pet’s health, behavior, and daily activities becomes challenging.
+</p><br>
+<p>
+Unlike humans, pets cannot communicate discomfort or illness verbally. Early symptoms such as changes in heart rate, body temperature, activity level, or sleeping patterns are often subtle and difficult to detect without proper monitoring.
+</p><br>
+<p>
+With advancements in IoT and wearable sensors, smart systems can now monitor vital health parameters in real time. The smart neck belt integrates sensors, abnormal behavior detection, and automated monitoring to keep owners connected with their pets at all times.
+</p><br>
+<p>
+This project focuses on developing a cost‑effective and user‑friendly smart pet monitoring system that provides timely alerts and improves overall pet care even when owners are away.
+</p>
+</div>
+
+<div class="neckbelt-images">
+<img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80" alt="Smart pet collar device">
+<img loading="lazy" decoding="async" src="dog2.png" alt="Pet wearing smart collar">
+<img loading="lazy" decoding="async" src="dog3.png" alt="Wearable pet technology">
+<img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=800&q=80" alt="Dog smart monitoring collar">
+</div>
+
+</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+<h2 class="section-title">Advanced Monitoring Features</h2>
+<div class="features">
+
+<div class="card">
+<img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=800&q=80">
+<h3>Health Monitoring</h3>
+<p>Tracks heart rate and body temperature continuously for early health detection.</p>
+</div>
+
+<div class="card">
+<img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80">
+<h3>Activity Analysis</h3>
+<p>Monitors movement and sleep cycles to identify behavioral changes.</p>
+</div>
+
+<div class="card">
+<img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=800&q=80">
+<h3>Smart Alerts</h3>
+<p>Sends real‑time notifications when abnormal activity or health issues occur.</p>
+</div>
+
+<div class="card">
+<img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1560807707-8cc77767d783?auto=format&fit=crop&w=800&q=80">
+<h3>Remote Monitoring</h3>
+<p>IoT cloud connectivity allows owners to monitor pets remotely.</p>
+</div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<!-- WHY SMART MONITORING -->
+<section id="about">
+<h2 class="section-title">Why Smart Monitoring?</h2>
+<div class="why-grid">
+
+<div class="why-image">
+<img loading="lazy" decoding="async" src="dog3.png" alt="Smart Pet Neck Belt Monitoring">
+</div>
+
+<div class="why-content" id="whyContent">
+<p class="about-text">
+Modern lifestyles often prevent pet owners from continuously observing their pets’ health and behavior. Smart monitoring bridges this gap by combining IoT technology, wearable sensors, and intelligent analytics into a single smart neck belt system. The device continuously tracks vital parameters and detects unusual patterns before they become serious health concerns.
+</p>
+
+<div class="why-points">
+  <div class="why-point">🐾 <strong>Early Health Detection:</strong> Continuous monitoring helps identify abnormal heart rate, temperature, or inactivity at an early stage.</div>
+  <div class="why-point">📡 <strong>Real‑Time Connectivity:</strong> Owners receive instant updates and alerts directly on their smartphones from anywhere.</div>
+  <div class="why-point">🤖 <strong>AI Behavior Analysis:</strong> Intelligent algorithms learn daily activity patterns and detect stress or illness automatically.</div>
+  <div class="why-point">❤️ <strong>Peace of Mind:</strong> Even during work or travel, owners stay connected and confident about their pet’s safety.</div>
+</div>
+
+</div>
+
+</div>
+</section>
+
+<!-- STATS -->
+<section>
+<h2 class="section-title">System Advantages</h2>
+<div class="stats">
+<div class="stat"><h3>24/7</h3><p>Monitoring</p></div>
+<div class="stat"><h3>Real‑Time</h3><p>Alerts</p></div>
+<div class="stat"><h3>IoT</h3><p>Connectivity</p></div>
+<div class="stat"><h3>Smart</h3><p>Detection</p></div>
+</div>
+</section>
+
+<footer>
+© 2026 Smart Pet Monitoring System | Final Year Project Website
+</footer>
+
+<script>
+/* ==============================
+   SCROLL ANIMATIONS (FIXED)
+   ============================== */
+
+// Feature cards animation
+const cards = document.querySelectorAll('.card');
+
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.2});
+
+cards.forEach(card=>observer.observe(card));
+
+// WHY SMART MONITORING animations
+const whyContent = document.getElementById('whyContent');
+const whyPoints = document.querySelectorAll('.why-point');
+
+const whyObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+
+      // stagger animation for points
+      whyPoints.forEach((point, index)=>{
+        setTimeout(()=>{
+          point.classList.add('show');
+        }, index * 180);
+      });
+    }
+  });
+},{threshold:0.35});
+
+if(whyContent){
+  whyObserver.observe(whyContent);
+}
+</script>
+
+</body>
+</html>
